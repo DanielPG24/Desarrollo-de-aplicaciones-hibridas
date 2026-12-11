@@ -1,17 +1,52 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 3
-    </ion-title>
+<ion-header>
+  <ion-toolbar color="primary">
+    <img src="assets/img/logo.png" class="logo">
+
+    <ion-buttons slot="end">
+      <ion-button routerLink="/ajustes">
+        <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
+      </ion-button>
+      <ion-button>
+        <ion-icon slot="icon-only" name="bag"></ion-icon>
+      </ion-button>
+
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- SECCIÓN DE CARGA (SKELETON) -->
+  <!-- Este bloque solo se muestra mientras 'cargando' es true -->
+  <div *ngIf="cargando">
+    <ion-list>
+      <!-- Repetimos la estructura del esqueleto 3 veces -->
+      <ion-item *ngFor="let i of [1, 2, 3, 4, 5, 6]">
+        <ion-checkbox slot="start" disabled="true"></ion-checkbox>
+        <ion-label>
+          <h3>
+            <!-- El skeleton-text reemplaza al título real -->
+            <ion-skeleton-text [animated]="true" style="width: 80%;"></ion-skeleton-text>
+          </h3>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <div *ngIf="!cargando">
+
+  <h2>Catálogo de productos</h2>
+
+
+  <ion-grid>
+    <ion-row>
+      <ion-col *ngFor="let producto of productos" size="6" size-md="4" size-lg="3">
+        <app-producto-item [producto]="producto"></app-producto-item>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  </div>
+
 </ion-content>
+

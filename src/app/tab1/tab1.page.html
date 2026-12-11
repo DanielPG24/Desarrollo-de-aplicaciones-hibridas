@@ -3,7 +3,7 @@
     <img src="assets/img/logo.png" class="logo">
 
     <ion-buttons slot="end">
-      <ion-button routerLink="/ajustes">
+      <ion-button routerLink="/ajustes" (click)="mostrarAlertaSimple()">
         <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
       </ion-button>
       <ion-button>
@@ -14,50 +14,60 @@
   </ion-toolbar>
 </ion-header>
 
-<!-- FORMULARIO PARA AÑADIR PRODUCTOS -->
-<ion-list>
-  <ion-item>
-    <ion-input
-      label="Nuevo Nombre"
-      label-placement="floating"
-      placeholder="¿Qué necesitas hacer?"
-      [(ngModel)]="nuevoProducto.nombre"> <!-- Enlazado a la propiedad 'nombre' del objeto -->
-    </ion-input>
-    <ion-textarea
-      label="Nueva Descripción"
-      label-placement="floating"
-      placeholder="¿Qué necesitas hacer?"
-      [(ngModel)]="nuevoProducto.descripcion"> <!-- Enlazado a la propiedad 'descripcion' del objeto -->
-    </ion-textarea>
-    <ion-input
-      label="Nuevo Precio"
-      label-placement="floating"
-      placeholder="¿Qué necesitas hacer?"
-      [(ngModel)]="nuevoProducto.precio"> <!-- Enlazado a la propiedad 'precio' del objeto -->
-    </ion-input>
-    <ion-input
-      label="Nueva Imagen"
-      label-placement="floating"
-      placeholder="¿Qué necesitas hacer?"
-      [(ngModel)]="nuevoProducto.imagen"> <!-- Enlazado a la propiedad 'imagen' del objeto -->
-    </ion-input>
-  </ion-item>
-</ion-list>
+<ion-content [fullscreen]="true" class="ion-padding">
 
-<ion-button expand="block" (click)="agregarProducto()" class="ion-margin-top ion-margin-bottom">
-  Añadir Producto
-</ion-button>
+  <!-- SECCIÓN DE CARGA (SKELETON) -->
+  <!-- Este bloque solo se muestra mientras 'cargando' es true -->
+  <div *ngIf="cargando">
+    <ion-list>
+      <!-- Repetimos la estructura del esqueleto 3 veces -->
+      <ion-item *ngFor="let i of [1, 2, 3, 4, 5, 6]">
+        <ion-checkbox slot="start" disabled="true"></ion-checkbox>
+        <ion-label>
+          <h3>
+            <!-- El skeleton-text reemplaza al título real -->
+            <ion-skeleton-text [animated]="true" style="width: 80%;"></ion-skeleton-text>
+          </h3>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
 
-<ion-content class="ion-padding">
+  <div *ngIf="!cargando">
 
-  <h2>Catálogo de productos</h2>
+    <h2>Catálogo de productos</h2>
 
-  <ion-grid>
-    <ion-row>
-      <ion-col *ngFor="let producto of productos" size="6" size-md="4" size-lg="3">
-        <app-producto-item [producto]="producto"></app-producto-item>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
+    <ion-grid>
+      <ion-row>
+        <ion-col *ngFor="let producto of productos" size="6" size-md="4" size-lg="3">
+          <app-producto-item [producto]="producto"></app-producto-item>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
 
+    <!-- FORMULARIO PARA AÑADIR PRODUCTOS -->
+    <ion-list>
+      <ion-item>
+        <ion-input label="Nuevo Nombre" label-placement="floating" placeholder="¿Qué necesitas hacer?"
+          [(ngModel)]="nuevoProducto.nombre"> <!-- Enlazado a la propiedad 'nombre' del objeto -->
+        </ion-input>
+        <ion-input label="Nueva Descripción" label-placement="floating" placeholder="¿Qué necesitas hacer?"
+          [(ngModel)]="nuevoProducto.descripcion"> <!-- Enlazado a la propiedad 'descripcion' del objeto -->
+        </ion-input>
+        <ion-input label="Nuevo Precio" label-placement="floating" placeholder="¿Qué necesitas hacer?"
+          [(ngModel)]="nuevoProducto.precio"> <!-- Enlazado a la propiedad 'precio' del objeto -->
+        </ion-input>
+        <ion-input label="Nueva Imagen" label-placement="floating" placeholder="¿Qué necesitas hacer?"
+          [(ngModel)]="nuevoProducto.imagen"> <!-- Enlazado a la propiedad 'imagen' del objeto -->
+        </ion-input>
+
+      </ion-item>
+    </ion-list>
+
+    <ion-button expand="block" (click)="agregarProducto()" (click)="mostrarToast()"
+      class="ion-margin-top ion-margin-bottom">
+      Añadir Producto
+    </ion-button>
+
+  </div>
 </ion-content>
